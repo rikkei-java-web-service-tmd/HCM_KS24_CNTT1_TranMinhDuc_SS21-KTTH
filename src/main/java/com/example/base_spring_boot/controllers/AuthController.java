@@ -2,6 +2,7 @@ package com.example.base_spring_boot.controllers;
 
 import com.example.base_spring_boot.models.dtos.req.LoginReq;
 import com.example.base_spring_boot.models.dtos.req.RegisterReq;
+import com.example.base_spring_boot.models.dtos.req.TokenRefreshRequest;
 import com.example.base_spring_boot.models.dtos.wrapper.DataRes;
 import com.example.base_spring_boot.models.services.IAuthService;
 import jakarta.validation.Valid;
@@ -50,4 +51,26 @@ public class AuthController
         );
     }
 
+    @PostMapping("/refresh-token")
+    public ResponseEntity<?> refreshToken(@Valid @RequestBody TokenRefreshRequest request) {
+        return ResponseEntity.ok(
+                DataRes.builder()
+                        .status(HttpStatus.OK)
+                        .code(200)
+                        .data(authService.refreshToken(request))
+                        .build()
+        );
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout() {
+        authService.logout();
+        return ResponseEntity.ok(
+                DataRes.builder()
+                        .status(HttpStatus.OK)
+                        .code(200)
+                        .data("Log out successful")
+                        .build()
+        );
+    }
 }

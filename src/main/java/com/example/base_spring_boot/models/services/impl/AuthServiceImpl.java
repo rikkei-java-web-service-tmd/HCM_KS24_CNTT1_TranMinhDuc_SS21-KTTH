@@ -89,7 +89,10 @@ public class AuthServiceImpl implements IAuthService
                 .map(RefreshToken::getUser)
                 .map(user -> {
                     String token = jwtUtils.generateToken(user.getUsername());
-                    return new TokenRefreshResponse(token, requestRefreshToken);
+                    return TokenRefreshResponse.builder()
+                            .accessToken(token)
+                            .refreshToken(requestRefreshToken)
+                            .build();
                 })
                 .orElseThrow(() -> new HttpBadRequestException("Refresh token is not in database!"));
     }
